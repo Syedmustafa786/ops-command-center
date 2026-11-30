@@ -32,7 +32,7 @@ The head of support, in plain words:
 ## Out of scope
 Real ticketing-system connectors, per-agent performance, forecasting, alert paging, and a UI.
 
-## Open questions I could not answer without a real customer
+## Open questions that need a real customer
 - What counts as "normal" for a team whose staffing changed on purpose? (The baseline treats it as an anomaly until it is reset.)
 - How many false alarms a week will people tolerate before they stop reading?
 - Which actions may the system propose, and to whom?
