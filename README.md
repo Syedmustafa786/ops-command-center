@@ -1,5 +1,8 @@
 # Operations Command Center
 
+> Built with Claude Code from the project brief in *The Forward Deployed Engineer Playbook* (based on insights by Aishwarya Srinivasan). Fictional data; not deployed.
+
+
 A morning briefing for support operations: **what changed, why it matters, what to do next.**
 Python computes every number. The model only narrates, and it is not allowed to type a single
 figure: it writes `{F3}` and code inserts the value. Code then checks every sentence before it
@@ -32,7 +35,7 @@ and the open questions. The scenario is invented.
 An hour of manual charting every morning. An AI pilot nobody trusted, because its numbers and causes
 could not be traced. Dashboards that showed "volume down 100%" on days the export failed.
 
-### 3. What did I build, and what did I trade off?
+### 3. What was built, and what was traded off?
 
 ```mermaid
 flowchart LR
@@ -83,7 +86,7 @@ A narrator that lies:
             causal claim without a driver fact
 ```
 
-### 5. How did I evaluate it, and what failed?
+### 5. How was it evaluated, and what failed?
 
 ```text
 1. DETECTION   billing spike 4/4 days, driver 'invoice-email' found   weekend SLA problem 8/8 days
@@ -99,11 +102,11 @@ A narrator that lies:
 ```
 
 **The held-out result is the most important number here.** Every rule in the verifier was written
-after I saw a lie of that type. Four new liars written afterwards show the honest picture: **three of
+after a lie of that type had been seen. Four new liars written afterwards show the honest picture: **three of
 the four got every lie published** ("the highest in a year", "last Monday", "page the on-call team now").
 A rule list catches the lies it was built for. It does not generalise.
 
-**What the evaluation forced me to change:**
+**What the evaluation changed:**
 - **About 13 false alarms** came from estimating noise from only 4 to 8 baseline days. Fixed with
   Poisson and binomial noise floors; 1 false alarm remains (Jan 15, a genuine 3σ dip in the random data).
 - **A persistent incident went silent** after three weeks. Excluding flagged days left too few clean
@@ -111,10 +114,10 @@ A rule list catches the lies it was built for. It does not generalise.
   clean baseline forward, labelled as such.
 - **The first verifier only checked that a number existed somewhere in the cited facts.** Lies with
   real numbers attached to the wrong team (89 of 89) or the wrong metric (66 of 66) were published.
-  Patching each case would have been whack-a-mole, so I changed the design: the model no longer types
+  Patching each case would have been whack-a-mole, so the design changed: the model no longer types
   numbers at all.
 - **The verifier also wrongly withheld honest sentences** ("3.0x" read as "3"; "last 28 days" treated as
-  a claim). And it rightly caught my own narrator claiming "no team moved outside its normal range" on
+  a claim). And it rightly caught the system's own narrator claiming "no team moved outside its normal range" on
   days with no baseline yet.
 - **One weekly incident created three tracker tickets.** Fixed: dedupe on when the problem was last seen.
 - **A carry-forward cache made results depend on call order.** Fixed by making baselines pure; a test
@@ -123,11 +126,11 @@ A rule list catches the lies it was built for. It does not generalise.
 **Mutation checks.** Allowing typed numbers, removing the team check, the direction check, the noise
 floor, the carry-forward, or the last-seen dedupe each fails tests and makes `eval.py` exit 1.
 
-**How far to trust these numbers.** I wrote the data, the incidents, the liars and the verifier. The
+**How far to trust these numbers.** The data, the incidents, the liars and the verifier were all written by the same author. The
 honest narrator is a template, so "0 wrongly withheld" says little about how a real model writes. The
 held-out liars are the realistic estimate: novel claim types get through. No live model was run.
 
-### 6. What would I change before a true production rollout?
+### 6. What would change before a true production rollout?
 - **Close the generalisation gap.** Either constrain the model further (it picks and orders sentences
   from a menu that code writes) or add an independent claim extractor that flags any assertion without
   a fact. Then measure on held-out lies written by someone else.
